@@ -11,7 +11,8 @@
 
 import Anthropic from "@anthropic-ai/sdk";
 import { AgentToolRegistry } from "../packages/core/dist/index.js";
-
+import readline from "node:readline/promises";
+import { stdin, stdout } from "node:process";
 const registry = new AgentToolRegistry();
 
 // --- Pretend this is an Angular ProductService and SupportService ---
@@ -55,9 +56,12 @@ registry.register({
 
 // A human-in-the-loop gate for anything that mutates state.
 // In a real app this could pop a confirmation dialog in the UI.
-registry.setConfirmHandler((tool, input) => {
-  console.log(`   [confirm] agent wants to run "${tool.name}" with`, input, "-> auto-approved for demo");
-  return true;
+registry.setConfirmHandler(async (tool, input) => {
+  const rl = readline.createInterface({ input: stdin, output: stdout });
+  console.log(`\n   [confirm] agent wants to run "${tool.name}" with:`, input);
+  const answer = await rl.question("   Allow this? (y/n) ");
+  rl.close();
+  return answer.trim().toLowerCase() === "y";
 });
 
 // --- Agent loop: give Claude the tool list, let it call them ---
