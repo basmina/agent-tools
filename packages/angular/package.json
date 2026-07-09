@@ -1,0 +1,16 @@
+{
+  "name": "@agent-tools/angular",
+  "version": "0.1.0",
+  "description": "Decorator that exposes Angular service methods as AI-agent tools via @agent-tools/core.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "@agent-tools/core": "^0.1.0"
+  },
+  "license": "MIT"
+}

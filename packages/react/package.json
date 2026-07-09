@@ -1,0 +1,17 @@
+{
+  "name": "@agent-tools/react",
+  "version": "0.1.0",
+  "description": "React hook that exposes component logic as AI-agent tools via @agent-tools/core.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "@agent-tools/core": "^0.1.0",
+    "react": ">=16.8.0"
+  },
+  "license": "MIT"
+}

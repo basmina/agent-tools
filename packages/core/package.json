@@ -1,0 +1,17 @@
+{
+  "name": "@agent-tools/core",
+  "version": "0.1.0",
+  "description": "Framework-agnostic registry for exposing app capabilities as tools that AI agents can discover and call.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "keywords": ["ai-agent", "mcp", "webmcp", "tool-calling", "llm"],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  }
+}
